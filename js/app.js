@@ -52,7 +52,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const serviceSelect = document.getElementById('fieldService');
   const backToTopBtn = document.getElementById('backToTopBtn');
   const currentYearSpans = document.querySelectorAll('.current-year');
-  const whatsappBtns = document.querySelectorAll('.js-whatsapp-link');
 
   // Set Current Year
   currentYearSpans.forEach(span => span.textContent = new Date().getFullYear());
@@ -114,27 +113,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
     }
-
-    // Update WhatsApp links with language specific message
-    updateWhatsAppLinks();
   }
 
   function getNestedTranslation(obj, path) {
     return path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined) ? acc[part] : undefined, obj);
-  }
-
-  function updateWhatsAppLinks() {
-    const messages = {
-      en: "Hello Shakari Shar, I would like to inquire about your heavy equipment and spare parts supply services.",
-      ar: "مرحباً شركة شاكاري شار، أود الاستفسار بخصوص توريد المعدات الصناعية وقطع الغيار.",
-      ku: "سڵاو کۆمپانیای شاکاری شار، دەمەوێت پرسیار بکەم سەبارەت بە کەرەستەی پیشەسازی و پارچەی یەدەگ."
-    };
-    const encoded = encodeURIComponent(messages[currentLang] || messages.en);
-    whatsappBtns.forEach(btn => {
-      btn.href = `https://wa.me/9647766809715?text=${encoded}`;
-      btn.target = "_blank";
-      btn.rel = "noopener noreferrer";
-    });
   }
 
   // Language Dropdown Event Handlers
@@ -418,7 +400,7 @@ document.addEventListener('DOMContentLoaded', () => {
         phone: phoneInput.value.trim(),
         service: serviceInput.options[serviceInput.selectedIndex]?.text || serviceInput.value,
         message: msgInput.value.trim(),
-        targetEmail: "danamahjad@gmail.com"
+        targetEmail: "info@shakarishar.com"
       };
 
       // Formspree or direct email handling
@@ -433,7 +415,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         if (response.ok) {
-          showToast((typeof translations !== 'undefined' && translations[currentLang]?.contact?.successMsg) || "Inquiry sent successfully to danamahjad@gmail.com!", "success");
+          showToast((typeof translations !== 'undefined' && translations[currentLang]?.contact?.successMsg) || "Inquiry sent successfully to info@shakarishar.com!", "success");
           quoteForm.reset();
         } else {
           triggerMailtoFallback(formData);
@@ -457,10 +439,10 @@ document.addEventListener('DOMContentLoaded', () => {
       `Service: ${data.service}\n\n` +
       `Message:\n${data.message}`
     );
-    const mailtoUrl = `mailto:danamahjad@gmail.com?subject=${subject}&body=${body}`;
+    const mailtoUrl = `mailto:info@shakarishar.com?subject=${subject}&body=${body}`;
     window.location.href = mailtoUrl;
 
-    showToast((typeof translations !== 'undefined' && translations[currentLang]?.contact?.successMsg) || "Opening email to danamahjad@gmail.com...", "success");
+    showToast((typeof translations !== 'undefined' && translations[currentLang]?.contact?.successMsg) || "Opening email to info@shakarishar.com...", "success");
   }
 
   /* ==========================================================================
